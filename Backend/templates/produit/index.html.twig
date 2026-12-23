@@ -4,6 +4,10 @@
 
 {% block body %}
     <h1>Produit index</h1>
+        <form method="get" action="{{ path('app_produit_index') }}">
+        <input type="text" name="q" value="{{ recherche }}" placeholder="Rechercher un produit par nom">
+        <button type="submit">Rechercher</button>
+    </form>
 
     <table class="table">
         <thead>

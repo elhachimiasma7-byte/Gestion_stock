@@ -15,10 +15,19 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProduitController extends AbstractController
 {
     #[Route(name: 'app_produit_index', methods: ['GET'])]
-    public function index(ProduitRepository $produitRepository): Response
+    public function index(Request $request, ProduitRepository $produitRepository): Response
     {
+        $recherche = $request->query->get('q', '');
+
+        if ($recherche !== '') {
+            $produits = $produitRepository->rechercherParNom($recherche);
+        } else {
+            $produits = $produitRepository->findAll();
+        }
+
         return $this->render('produit/index.html.twig', [
-            'produits' => $produitRepository->findAll(),
+            'produits' => $produits,
+            'recherche' => $recherche,
         ]);
     }
 

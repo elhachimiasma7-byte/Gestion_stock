@@ -14,6 +14,14 @@ class ProduitRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Produit::class);
+    }    public function rechercherParNom(string $mot): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.nom LIKE :mot')
+            ->setParameter('mot', '%' . $mot . '%')
+            ->orderBy('p.nom', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 
 //    /**
