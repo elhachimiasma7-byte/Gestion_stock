@@ -26,6 +26,8 @@ class Produit
 
     #[ORM\Column]
     private ?float $prixVente = null;
+#[ORM\Column]
+private ?int $quantite = 0;
 
     #[ORM\ManyToOne(inversedBy: 'produits')]
     #[ORM\JoinColumn(nullable: false)]
@@ -166,4 +168,15 @@ class Produit
 
         return $this;
     }
+    public function getQuantite(): ?int
+{
+    return $this->quantite;
+}
+
+public function setQuantite(int $quantite): static
+{
+    $this->quantite = $quantite;
+
+    return $this;
+}
 }
