@@ -18,7 +18,7 @@ class Produit
     #[ORM\Column(length: 150)]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, unique: true)]
     private ?string $reference = null;
 
     #[ORM\Column]

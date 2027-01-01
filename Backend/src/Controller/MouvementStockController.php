@@ -128,9 +128,11 @@ final class MouvementStockController extends AbstractController
 
     private function variation(MouvementStock $mouvement): int
     {
-        return 'ENTREE' === $mouvement->getType()
-            ? $mouvement->getQuantite()
-            : -$mouvement->getQuantite();
+        return match ($mouvement->getType()) {
+            'ENTREE' => $mouvement->getQuantite(),
+            'SORTIE' => -$mouvement->getQuantite(),
+            default => throw new \InvalidArgumentException('Type de mouvement invalide.'),
+        };
     }
 
     private function ajusterStock(Produit $produit, int $variation): void
